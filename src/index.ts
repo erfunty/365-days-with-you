@@ -12,23 +12,34 @@
  */
 
 
+
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return Response.json({
-        status: "ok",
-        project: "365 Days With You",
-      });
+      try {
+        await env.DB.prepare("SELECT 1").first();
+
+        return Response.json({
+          status: "ok",
+          project: "365 Days With You",
+          database: "connected",
+        });
+      } catch (error) {
+        return Response.json(
+          {
+            status: "error",
+            database: "disconnected",
+          },
+          { status: 500 },
+        );
+      }
     }
 
     return Response.json(
-      {
-        error: "Not Found",
-      },
+      { error: "Not Found" },
       { status: 404 },
     );
   },
 };
-
