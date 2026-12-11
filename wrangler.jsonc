@@ -17,7 +17,10 @@
 			"database_name": "365-days-with-you-db",
 			"database_id": "ad45f369-d4fe-4987-aa34-81a7c60d6688"
 		}
-	]
+	],
+	"vars": {
+    "ADMIN_TOKEN": "development-placeholder"
+	}
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
